@@ -1,7 +1,8 @@
 public class DecoratorExample {
-  void main(){
-    Notifier notifier = new BasicNotification(new SMSForwarding( new BasicNotification() );
-      
+  void main() {
+    Notifier notifier = new Logging(new SMSForwarding(new MessageEncryption(new BasicNotification())));
+    notifier.sendNotification();
+
   }
 }
 
@@ -16,9 +17,21 @@ class BasicNotification implements Notifier {
   }
 }
 
-abstract class
+// this is the MVP here understand this
+abstract class NotificationDecorator implements Notifier {
+  protected final Notifier wrapped;
 
-class SMSForwarding extends BasicNotification {
+  protected NotificationDecorator(Notifier wrapped) {
+    this.wrapped = wrapped;
+  }
+
+  @Override
+  public void sendNotification() {
+    wrapped.sendNotification();
+  }
+}
+
+class SMSForwarding extends NotificationDecorator {
 
   public SMSForwarding(Notifier wrapped) {
     super(wrapped);
@@ -32,7 +45,7 @@ class SMSForwarding extends BasicNotification {
 
 }
 
-class MessageEncryption extends BasicNotification {
+class MessageEncryption extends NotificationDecorator {
 
   public MessageEncryption(Notifier wrapped) {
     super(wrapped);
@@ -40,13 +53,13 @@ class MessageEncryption extends BasicNotification {
 
   @Override
   public void sendNotification() {
-    wrapped.sendNotification();
     System.out.println("Message Encryption");
+    wrapped.sendNotification();
   }
 
 }
 
-class Logging extends BasicNotification {
+class Logging extends NotificationDecorator {
 
   public Logging(Notifier wrapped) {
     super(wrapped);
