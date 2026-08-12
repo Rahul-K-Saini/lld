@@ -92,7 +92,6 @@ class MyEventManager {
   }
 }
 
-
 class ListenerA implements MyEventListener<String> {
   @Override
   public void doAction(String someKindOfData) {
@@ -101,7 +100,6 @@ class ListenerA implements MyEventListener<String> {
     );
   }
 }
-
 
 class ListenerB implements MyEventListener<Integer> {
   @Override
