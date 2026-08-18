@@ -11,10 +11,17 @@ public class Template {
 abstract class DataProcessor {
 
   public final void process() {
-    readData();
+    if (doesReadData()) {
+      readData();
+    }
+    ;
     parseData();
     validateData();
     saveToDatabase();
+  }
+
+  protected boolean doesReadData() {
+    return true;
   }
 
   protected abstract void readData();
@@ -41,8 +48,13 @@ class CSVDataProcessor extends DataProcessor {
 }
 
 class JSONDataProcessor extends DataProcessor {
+
+  @Override
+  protected boolean doesReadData() {
+    return false;
+  }
+
   protected void readData() {
-    System.out.println("Reading JSON file");
   }
 
   protected void parseData() {
