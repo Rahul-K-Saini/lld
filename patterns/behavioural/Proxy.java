@@ -60,7 +60,7 @@ class ImageProxy implements Image {
 // }
 // }
 
-// 3. Caching Proxy
+// 3.
 // class CachingWeatherService implements WeatherService {
 // private final WeatherService realService;
 // private final Map<String, WeatherData> cache = new HashMap<>();
